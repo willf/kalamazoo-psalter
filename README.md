@@ -4,6 +4,13 @@
 
 A single-page site for the weekday Psalter reading plan, with the full numbered verses of the King James Version and downloadable booklet and two-page formats from 2027 to 2036.
 
+## License
+
+- Source code: [MIT](LICENSE).
+- Original schedules, booklet PDFs, site text and artwork: [CC BY 4.0](LICENSE-CONTENT.md).
+
+Both permit reuse and adaptation, including for commercial purposes, with appropriate attribution.
+
 ## Publish on GitHub Pages
 
 1. Add the project files (including the existing PDFs and `2028-2036` directory) to a GitHub repository.
