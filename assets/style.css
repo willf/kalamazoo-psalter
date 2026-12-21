@@ -78,7 +78,6 @@ button:disabled { cursor: default; opacity: .4; }
 
 .page-footer { display: flex; align-items: baseline; gap: .75rem 1.5rem; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--rule); margin-top: 3.2rem; padding-top: 1rem; }
 .page-footer p { margin: 0; font-size: .9rem; }
-.footer-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.25rem; font-size: .9rem; }
 .heart { color: var(--accent); }
 .text-credit { color: var(--muted); }
 .visually-hidden, .skip-link:not(:focus) { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
