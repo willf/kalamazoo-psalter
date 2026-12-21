@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+  --paper: #fffff8;
+  --ink: #20201d;
+  --muted: #706e66;
+  --rule: #4c4a43;
+  --accent: #a92136;
+  font-family: Baskerville, 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--accent); }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .4; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+.page { max-width: 1160px; margin: 0 auto; padding: 3.75rem 3.5rem 2.5rem; }
+.masthead { padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+.masthead h1 { font-weight: 400; font-size: clamp(2.5rem, 5vw, 3.75rem); letter-spacing: -.045em; line-height: 1.05; margin: 0; }
+.text-button:hover { text-decoration: underline; text-underline-offset: .23em; }
+.text-button { border: 0; background: transparent; padding: .3rem 0; text-decoration: none; }
+.share-button span { font-size: .8em; color: var(--muted); margin-left: .15em; }
+.share-feedback { flex-basis: 100%; text-align: right; color: var(--muted); font-size: .88rem; }
+.share-feedback p { margin: 0; }
+.share-feedback input { width: min(100%, 28rem); background: transparent; border: 1px solid var(--rule); padding: .35rem; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 17rem); gap: clamp(3rem, 7vw, 5.5rem); align-items: start; padding-top: 2.75rem; }
+.reading, .booklets { scroll-margin-top: 1.25rem; }
+.reading-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1rem; }
+.reading-date { font-size: 1rem; margin: 0; color: var(--muted); font-variant-numeric: lining-nums; }
+.date-controls { display: flex; align-items: center; gap: .5rem; }
+.date-step { border: 0; background: transparent; width: 2rem; height: 2rem; padding: 0; font-size: 1.2rem; line-height: 1; }
+.date-step:hover:not(:disabled) { color: var(--accent); }
+#date-picker { border: 0; border-bottom: 1px solid #8c8980; border-radius: 0; appearance: auto; background: transparent; padding: .22rem 0; font-size: .88rem; min-width: 8ch; font-variant-numeric: tabular-nums; }
+#date-picker::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .7; }
+.today-button { margin-left: .1rem; font-size: .9rem; }
+.reading-heading { padding: 1.8rem 0 1.3rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.3rem; }
+.reading-meta { color: var(--muted); font-size: .82rem; letter-spacing: .085em; text-transform: uppercase; margin: 0 0 .5rem; }
+.reading-meta:empty { display: none; }
+.reading-heading h2 { margin: 0; font-weight: 400; font-size: clamp(2.15rem, 4vw, 3.25rem); line-height: 1.12; letter-spacing: -.025em; }
+.passage { font-size: 1.19rem; line-height: 1.58; max-width: 35em; }
+.passage > p { margin: 0 0 1em; }
+.psalm + .psalm { margin-top: 2.1rem; }
+.psalm h3 { font-size: 1.55rem; font-weight: 400; margin: 0 0 .65rem 2.15rem; }
+.verses { margin: 0; padding: 0; list-style: none; }
+.verse { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: .4rem; align-items: baseline; margin: 0 0 .68em; }
+.verse-number { font-size: .76em; font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.verse-text { margin: 0; }
+
+.booklets h2 { font-size: 2rem; font-weight: 400; line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -.025em; }
+.download-table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.download-table thead { border-bottom: 1px solid var(--rule); }
+.download-table th, .download-table td { font-size: 1rem; line-height: 1.25; padding: .55rem .1rem; }
+.download-table thead th { font-size: .83rem; font-weight: 600; }
+.download-table th { text-align: left; }
+.download-table tbody th { font-weight: 400; font-variant-numeric: tabular-nums; }
+.download-table td, .download-table thead th:not(:first-child) { text-align: right; }
+.download-table td a { display: inline-block; }
+.download-table a span, .collection-link span { color: var(--muted); margin-left: .25em; text-decoration: none; display: inline-block; }
+.collection-link { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; margin-top: 1.35rem; font-size: 1.02rem; }
+
+.page-footer { display: flex; align-items: baseline; gap: .75rem 1.5rem; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--rule); margin-top: 3.2rem; padding-top: 1rem; }
+.page-footer p { margin: 0; font-size: .9rem; }
+.footer-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.25rem; font-size: .9rem; }
+.heart { color: var(--accent); }
+.text-credit { color: var(--muted); }
+.visually-hidden, .skip-link:not(:focus) { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: absolute; left: 1rem; top: 1rem; padding: .5rem; background: var(--paper); z-index: 1; }
+
+@media (max-width: 900px) {
+  .page { padding: 2.25rem 2rem; }
+  .layout { gap: 2.75rem; grid-template-columns: minmax(0, 1fr) 14rem; }
+}
+@media (max-width: 670px) {
+  :root { font-size: 17px; }
+  .page { padding: 1.8rem 1.3rem 2rem; }
+  .masthead h1 { font-size: clamp(2.35rem, 10vw, 3.25rem); }
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.6rem; gap: 2.5rem; }
+  .reading-header { gap: .6rem; }
+  .reading-heading { padding: 1.3rem 0 .9rem; margin-bottom: 1.1rem; }
+  .passage { font-size: 1.16rem; }
+  .verse { grid-template-columns: 1.4rem minmax(0, 1fr); }
+  .psalm h3 { margin-left: 1.8rem; }
+  .booklets { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .download-table th, .download-table td { padding: .75rem .1rem; }
+  .page-footer { margin-top: 2.2rem; }
+  .share-feedback { text-align: left; }
+}
+@media print {
+  :root { font-size: 12pt; background: white; color: black; }
+  .page { max-width: none; margin: 0; padding: 0; }
+  .share-button, .date-controls, .share-feedback, .booklets, .skip-link { display: none; }
+  .layout { display: block; padding-top: 1rem; }
+  .reading-heading { padding-top: .5rem; }
+  .passage { max-width: none; }
+  .verse { break-inside: avoid; }
+}

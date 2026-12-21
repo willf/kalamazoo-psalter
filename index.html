@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalamazoo Psalter</title>
+  <meta name="description" content="Read the Psalms in the King James Version, one passage each weekday, and download the annual reading booklets.">
+  <meta name="theme-color" content="#fffff8">
+  <meta property="og:site_name" content="Kalamazoo Psalter">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kalamazoo Psalter">
+  <meta property="og:description" content="Daily readings from the Psalms in the King James Version, with free printable reading booklets.">
+  <link rel="canonical" href="https://willf.github.io/kalamazoo-psalter/">
+  <meta property="og:url" content="https://willf.github.io/kalamazoo-psalter/">
+  <meta property="og:image" content="https://willf.github.io/kalamazoo-psalter/assets/social-card.png">
+  <meta name="twitter:image" content="https://willf.github.io/kalamazoo-psalter/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kalamazoo Psalter, daily KJV readings and printable booklets.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kalamazoo Psalter">
+  <meta name="twitter:description" content="Daily readings from the Psalms in the King James Version, with free printable reading booklets.">
+  <meta name="twitter:image:alt" content="Kalamazoo Psalter, daily KJV readings and printable booklets.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/reading-plan.js" defer></script>
+  <script src="assets/kjv-psalms.js" defer></script>
+  <script src="assets/reading.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#reading">Skip to the reading</a>
+  <div class="page">
+    <header class="masthead">
+      <h1>Kalamazoo Psalter</h1>
+    </header>
+
+    <main class="layout">
+      <article class="reading" id="reading" aria-labelledby="reading-title">
+        <div class="reading-header">
+          <p class="reading-date"><time id="reading-date"></time></p>
+          <div class="date-controls" aria-label="Choose a reading date">
+            <button type="button" class="date-step" id="previous-reading" aria-label="Previous reading" title="Previous reading">←</button>
+            <label class="visually-hidden" for="date-picker">Reading date</label>
+            <input type="date" id="date-picker" min="0002-01-01" max="9999-12-31">
+            <button type="button" class="date-step" id="next-reading" aria-label="Next reading" title="Next reading">→</button>
+            <button type="button" class="text-button today-button" id="today-button">Today</button>
+          </div>
+        </div>
+        <div class="reading-heading" aria-live="polite">
+          <p class="reading-meta" id="reading-meta"></p>
+          <h2 id="reading-title">Today's reading</h2>
+        </div>
+        <div class="passage" id="passage">
+          <p>Loading the reading…</p>
+          <noscript>Enable JavaScript to view the reading.</noscript>
+        </div>
+      </article>
+
+      <aside class="booklets" id="booklets" aria-labelledby="booklets-title">
+        <h2 id="booklets-title">Downloads</h2>
+        <table class="download-table">
+          <thead><tr><th scope="col">Year</th><th scope="col">Booklet</th><th scope="col">Two-page</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2027</th><td><a href="The%20Psalms%20-%202027%20Booklet.pdf" download aria-label="Download the 2027 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="The%20Psalms%20-%202027%20Two-Page%20Schedule.pdf" download aria-label="Download the 2027 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2028</th><td><a href="2028-2036/2028/The%20Psalms%20-%202028%20Booklet.pdf" download aria-label="Download the 2028 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2028/The%20Psalms%20-%202028%20Two-Page%20Schedule.pdf" download aria-label="Download the 2028 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2029</th><td><a href="2028-2036/2029/The%20Psalms%20-%202029%20Booklet.pdf" download aria-label="Download the 2029 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2029/The%20Psalms%20-%202029%20Two-Page%20Schedule.pdf" download aria-label="Download the 2029 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2030</th><td><a href="2028-2036/2030/The%20Psalms%20-%202030%20Booklet.pdf" download aria-label="Download the 2030 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2030/The%20Psalms%20-%202030%20Two-Page%20Schedule.pdf" download aria-label="Download the 2030 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2031</th><td><a href="2028-2036/2031/The%20Psalms%20-%202031%20Booklet.pdf" download aria-label="Download the 2031 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2031/The%20Psalms%20-%202031%20Two-Page%20Schedule.pdf" download aria-label="Download the 2031 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2032</th><td><a href="2028-2036/2032/The%20Psalms%20-%202032%20Booklet.pdf" download aria-label="Download the 2032 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2032/The%20Psalms%20-%202032%20Two-Page%20Schedule.pdf" download aria-label="Download the 2032 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2033</th><td><a href="2028-2036/2033/The%20Psalms%20-%202033%20Booklet.pdf" download aria-label="Download the 2033 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2033/The%20Psalms%20-%202033%20Two-Page%20Schedule.pdf" download aria-label="Download the 2033 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2034</th><td><a href="2028-2036/2034/The%20Psalms%20-%202034%20Booklet.pdf" download aria-label="Download the 2034 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2034/The%20Psalms%20-%202034%20Two-Page%20Schedule.pdf" download aria-label="Download the 2034 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2035</th><td><a href="2028-2036/2035/The%20Psalms%20-%202035%20Booklet.pdf" download aria-label="Download the 2035 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2035/The%20Psalms%20-%202035%20Two-Page%20Schedule.pdf" download aria-label="Download the 2035 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+            <tr><th scope="row">2036</th><td><a href="2028-2036/2036/The%20Psalms%20-%202036%20Booklet.pdf" download aria-label="Download the 2036 booklet (PDF)">PDF <span aria-hidden="true">↓</span></a></td><td><a href="2028-2036/2036/The%20Psalms%20-%202036%20Two-Page%20Schedule.pdf" download aria-label="Download the 2036 two-page schedule (PDF)">PDF <span aria-hidden="true">↓</span></a></td></tr>
+          </tbody>
+        </table>
+        <div class="collection-link">
+          <a href="The%20Psalms%20-%202027-2036%20Booklets.pdf" download>All booklets (2027–2036) <span aria-hidden="true">↓</span></a>
+          <a href="The%20Psalms%20-%202027-2036%20Two-Page%20Schedules.pdf" download>All two-page schedules (2027–2036) <span aria-hidden="true">↓</span></a>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <p>With <span class="heart" aria-label="love">♥</span> by <a href="https://github.com/willf/kalamazoo-psalter">Dr. Will Fitzgerald</a></p>
+      <div class="footer-actions">
+        <p class="text-credit">King James Version · <a href="https://github.com/aruljohn/Bible-kjv">Scripture text source</a></p>
+        <button type="button" class="text-button share-button" id="share-button">Share <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="share-feedback" id="share-feedback" hidden>
+        <p id="share-status" role="status"></p>
+        <label for="share-url" id="share-url-label" hidden>Link to this reading</label>
+        <input id="share-url" type="url" readonly hidden>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

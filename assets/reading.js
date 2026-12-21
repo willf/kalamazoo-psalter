@@ -1,0 +1,219 @@
+'use strict';
+
+const DAY = 24 * 60 * 60 * 1000;
+const WEEK = 7 * DAY;
+const MIN_DATE = '0002-01-01';
+const MAX_DATE = '9999-12-31';
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+
+// Treat dates as calendar days in UTC so daylight-saving transitions cannot
+// move the reading into a neighboring day or week. "Today" is local to the reader.
+function dateKey(date) {
+  return date.toISOString().slice(0, 10);
+}
+
+function parseDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < MIN_DATE || value > MAX_DATE) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) || dateKey(date) !== value ? null : date;
+}
+
+function localToday() {
+  const now = new Date();
+  const year = String(now.getFullYear()).padStart(4, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return parseDate(`${year}-${month}-${day}`);
+}
+
+function addDays(date, days) {
+  return new Date(date.getTime() + days * DAY);
+}
+
+function firstMonday(year) {
+  const first = new Date(`${String(year).padStart(4, '0')}-01-01T00:00:00Z`);
+  return addDays(first, (8 - first.getUTCDay()) % 7);
+}
+
+function readingForDate(date) {
+  const weekday = date.getUTCDay();
+  if (weekday === 0 || weekday === 6) return null;
+
+  // A reading week belongs to the year of its Monday, including the days
+  // which cross a calendar-year boundary. This matches generate_psalter.py.
+  const monday = addDays(date, 1 - weekday);
+  const year = monday.getUTCFullYear();
+  const start = firstMonday(year);
+  const lastDay = new Date(`${String(year).padStart(4, '0')}-12-31T00:00:00Z`);
+  const weekCount = Math.floor((lastDay - start) / WEEK) + 1;
+  const index = Math.floor((monday - start) / WEEK);
+  const secondPass = weekCount === 53 ? PSALTER_PLAN.weeks27 : PSALTER_PLAN.weeks26;
+  const groups = index < 26 ? PSALTER_PLAN.weeks26[index] : secondPass[index - 26];
+
+  let reference;
+  if (weekday === 3) {
+    const stanza = index % 22;
+    reference = `119:${stanza * 8 + 1}-${stanza * 8 + 8}`;
+  } else {
+    const dayIndex = weekday < 3 ? weekday - 1 : weekday - 2;
+    reference = groups[dayIndex];
+  }
+  return { year, week: index + 1, weekCount, reference };
+}
+
+function readingTitle(reference) {
+  const name = reference.includes('-') && !reference.includes(':') ? 'Psalms' : 'Psalm';
+  return `${name} ${reference.replace('-', '–')}`;
+}
+
+function readingSections(reference) {
+  if (reference.includes(':')) {
+    const [chapter, range] = reference.split(':');
+    const [start, end] = range.split('-').map(Number);
+    return [{ psalm: Number(chapter), start, end }];
+  }
+  const [start, end = start] = reference.split('-').map(Number);
+  return Array.from({ length: end - start + 1 }, (_, index) => {
+    const psalm = start + index;
+    return { psalm, start: 1, end: KJV_PSALMS[psalm - 1].length };
+  });
+}
+
+function passageSection({ psalm, start, end }, showHeading) {
+  const section = document.createElement('section');
+  section.className = 'psalm';
+  if (showHeading) {
+    const heading = document.createElement('h3');
+    heading.textContent = `Psalm ${psalm}`;
+    section.append(heading);
+  }
+
+  const verses = document.createElement('ol');
+  verses.className = 'verses';
+  verses.start = start;
+  verses.setAttribute('aria-label', `Psalm ${psalm}, verses ${start} through ${end}`);
+  const text = KJV_PSALMS[psalm - 1];
+  for (let verse = start; verse <= end; verse++) {
+    const item = document.createElement('li');
+    item.className = 'verse';
+    item.value = verse;
+    const number = document.createElement('span');
+    number.className = 'verse-number';
+    number.setAttribute('aria-hidden', 'true');
+    number.textContent = verse;
+    const words = document.createElement('p');
+    words.className = 'verse-text';
+    words.textContent = text[verse - 1];
+    item.append(number, words);
+    verses.append(item);
+  }
+  section.append(verses);
+  return section;
+}
+
+function adjacentReading(date, direction) {
+  let next = addDays(date, direction);
+  while (next.getUTCDay() === 0 || next.getUTCDay() === 6) next = addDays(next, direction);
+  return parseDate(dateKey(next));
+}
+
+const picker = document.getElementById('date-picker');
+const dateHeading = document.getElementById('reading-date');
+const readingMeta = document.getElementById('reading-meta');
+const title = document.getElementById('reading-title');
+const passage = document.getElementById('passage');
+const previousButton = document.getElementById('previous-reading');
+const nextButton = document.getElementById('next-reading');
+const todayButton = document.getElementById('today-button');
+const shareButton = document.getElementById('share-button');
+const shareFeedback = document.getElementById('share-feedback');
+const shareStatus = document.getElementById('share-status');
+const shareInput = document.getElementById('share-url');
+const shareLabel = document.getElementById('share-url-label');
+
+const initialDate = parseDate(new URLSearchParams(location.search).get('date') || '');
+let selectedDate = initialDate || localToday();
+
+function updateAddress(date) {
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  const address = new URL(location.href);
+  if (dateKey(date) === dateKey(localToday())) address.searchParams.delete('date');
+  else address.searchParams.set('date', dateKey(date));
+  history.replaceState(null, '', address);
+}
+
+function render(date, changeAddress = false) {
+  selectedDate = date;
+  picker.value = dateKey(date);
+  dateHeading.dateTime = dateKey(date);
+  dateHeading.textContent = dateFormatter.format(date);
+  previousButton.disabled = !adjacentReading(date, -1);
+  nextButton.disabled = !adjacentReading(date, 1);
+  shareFeedback.hidden = true;
+  passage.replaceChildren();
+
+  const reading = readingForDate(date);
+  if (reading) {
+    readingMeta.textContent = `Week ${reading.week} of ${reading.weekCount} · King James Version`;
+    title.textContent = readingTitle(reading.reference);
+    const sections = readingSections(reading.reference);
+    for (const section of sections) passage.append(passageSection(section, sections.length > 1));
+  } else {
+    readingMeta.textContent = '';
+    title.textContent = 'No reading scheduled';
+  }
+  if (changeAddress) updateAddress(date);
+}
+
+previousButton.addEventListener('click', () => {
+  const date = adjacentReading(selectedDate, -1);
+  if (date) render(date, true);
+});
+nextButton.addEventListener('click', () => {
+  const date = adjacentReading(selectedDate, 1);
+  if (date) render(date, true);
+});
+picker.addEventListener('change', () => {
+  const date = parseDate(picker.value);
+  if (date) render(date, true);
+  else picker.value = dateKey(selectedDate);
+});
+todayButton.addEventListener('click', () => render(localToday(), true));
+
+shareButton.addEventListener('click', async () => {
+  const url = new URL(location.href);
+  url.hash = '';
+  url.searchParams.set('date', dateKey(selectedDate));
+  const shareData = {
+    title: 'Kalamazoo Psalter',
+    text: `${title.textContent} — ${dateFormatter.format(selectedDate)}`,
+    url: url.href,
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  shareInput.hidden = true;
+  shareLabel.hidden = true;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    shareStatus.textContent = 'Link copied.';
+    shareFeedback.hidden = false;
+  } catch {
+    shareStatus.textContent = 'Copy the link to share this reading.';
+    shareInput.value = url.href;
+    shareFeedback.hidden = false;
+    shareInput.hidden = false;
+    shareLabel.hidden = false;
+    shareInput.focus();
+    shareInput.select();
+  }
+});
+
+render(selectedDate);
