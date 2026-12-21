@@ -47,7 +47,7 @@ button:disabled { cursor: default; opacity: .4; }
 .reading-heading { padding: 1.8rem 0 1.3rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.3rem; }
 .reading-meta { color: var(--muted); font-size: .82rem; letter-spacing: .085em; text-transform: uppercase; margin: 0 0 .5rem; }
 .reading-meta:empty { display: none; }
-.reading-heading h2 { margin: 0; font-weight: 400; font-size: clamp(2.15rem, 4vw, 3.25rem); line-height: 1.12; letter-spacing: -.025em; }
+.reading-heading h2 { margin: 0; font-weight: 400; font-size: clamp(2.15rem, 4vw, 3.25rem); line-height: 1.12; letter-spacing: .005em; }
 .passage { font-size: 1.19rem; line-height: 1.58; max-width: 35em; }
 .passage > p { margin: 0 0 1em; }
 .psalm + .psalm { margin-top: 2.1rem; }
