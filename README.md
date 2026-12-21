@@ -4,6 +4,15 @@
 
 A single-page site for the weekday Psalter reading plan, with the full numbered verses of the King James Version and downloadable booklet and two-page formats from 2027 to 2036.
 
+## Reading plan
+
+- One reading each weekday, with Saturdays and Sundays free.
+- Psalms 1–118 and 120–150 are read in order twice a year. Each psalm is kept whole, and readings are balanced by verse count.
+- Psalm 119 is read on Wednesdays, one of its 22 eight-verse stanzas at a time. The sequence starts again after verse 176, completing two full passes plus the first eight or nine stanzas in a 52- or 53-week year, respectively.
+- In a 52-week year, the non-Wednesday readings form two 26-week cycles. In a 53-week year, the second cycle is spread over 27 weeks, allowing shorter readings while still completing the same 149 psalms twice.
+
+Weeks are dated from Sunday and assigned to the calendar year of their Monday, so consecutive annual schedules cover every weekday across New Year.
+
 ## License
 
 - Source code: [MIT](LICENSE).
