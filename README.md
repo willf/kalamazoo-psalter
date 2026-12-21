@@ -1,5 +1,7 @@
 # Kalamazoo Psalter
 
+[Visit the Kalamazoo Psalter](https://willf.github.io/kalamazoo-psalter/)
+
 A single-page site for the weekday Psalter reading plan, with the full numbered verses of the King James Version and downloadable booklet and two-page formats from 2027 to 2036.
 
 ## Publish on GitHub Pages
