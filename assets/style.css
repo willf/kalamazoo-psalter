@@ -24,7 +24,7 @@ button:disabled { cursor: default; opacity: .4; }
 
 .page { max-width: 900px; margin: 0 auto; padding: 3.75rem 3.5rem 2.5rem; }
 .masthead { padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
-.masthead h1 { font-weight: 400; font-size: clamp(2.5rem, 5vw, 3.75rem); letter-spacing: -.045em; line-height: 1.05; margin: 0; }
+.masthead h1 { font-weight: 400; font-size: clamp(2.5rem, 5vw, 3.75rem); letter-spacing: -.015em; line-height: 1.05; margin: 0; }
 .text-button:hover { text-decoration: underline; text-underline-offset: .23em; }
 .text-button { border: 0; background: transparent; padding: .3rem 0; text-decoration: none; }
 .share-button span { font-size: .8em; color: var(--muted); margin-left: .15em; }
