@@ -36,11 +36,13 @@ button:disabled { cursor: default; opacity: .4; }
 .reading, .booklets { scroll-margin-top: 1.25rem; }
 .reading-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1rem; }
 .reading-date { font-size: 1rem; margin: 0; color: var(--muted); font-variant-numeric: lining-nums; }
+.reading-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.15rem; }
 .date-controls { display: flex; align-items: center; gap: .5rem; }
 .date-step { border: 0; background: transparent; width: 2rem; height: 2rem; padding: 0; font-size: 1.2rem; line-height: 1; }
 .date-step:hover:not(:disabled) { color: var(--accent); }
 #date-picker { border: 0; border-bottom: 1px solid #8c8980; border-radius: 0; appearance: auto; background: transparent; padding: .22rem 0; font-size: .88rem; min-width: 8ch; font-variant-numeric: tabular-nums; }
 #date-picker::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .7; }
+#psalm-picker { font: inherit; font-size: .88rem; color: inherit; border: 0; border-bottom: 1px solid #8c8980; border-radius: 0; background: transparent; padding: .22rem 0; cursor: pointer; }
 .today-button { margin-left: .1rem; font-size: .9rem; }
 .reading-heading { padding: 1.8rem 0 1.3rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.3rem; }
 .reading-meta { color: var(--muted); font-size: .82rem; letter-spacing: .085em; text-transform: uppercase; margin: 0 0 .5rem; }
@@ -103,7 +105,7 @@ button:disabled { cursor: default; opacity: .4; }
 @media print {
   :root { font-size: 12pt; background: white; color: black; }
   .page { max-width: none; margin: 0; padding: 0; }
-  .share-button, .date-controls, .share-feedback, .booklets, .skip-link { display: none; }
+  .share-button, .reading-controls, .share-feedback, .booklets, .skip-link { display: none; }
   .layout { display: block; padding-top: 1rem; }
   .reading-heading { padding-top: .5rem; }
   .passage { max-width: none; }

@@ -20,6 +20,12 @@ function parseDate(value) {
   return Number.isNaN(date.getTime()) || dateKey(date) !== value ? null : date;
 }
 
+function parsePsalm(value) {
+  if (!/^\d{1,3}$/.test(value || '')) return null;
+  const psalm = Number(value);
+  return psalm >= 1 && psalm <= KJV_PSALMS.length ? psalm : null;
+}
+
 function localToday() {
   const now = new Date();
   const year = String(now.getFullYear()).padStart(4, '0');
@@ -140,6 +146,10 @@ function adjacentReading(date, direction) {
 }
 
 const picker = document.getElementById('date-picker');
+const psalmPicker = document.getElementById('psalm-picker');
+for (let psalm = 1; psalm <= KJV_PSALMS.length; psalm++) {
+  psalmPicker.add(new Option(`Psalm ${psalm}`, psalm));
+}
 const dateHeading = document.getElementById('reading-date');
 const readingMeta = document.getElementById('reading-meta');
 const title = document.getElementById('reading-title');
@@ -153,20 +163,27 @@ const shareStatus = document.getElementById('share-status');
 const shareInput = document.getElementById('share-url');
 const shareLabel = document.getElementById('share-url-label');
 
-const initialDate = parseDate(new URLSearchParams(location.search).get('date') || '');
+const parameters = new URLSearchParams(location.search);
+const initialDate = parseDate(parameters.get('date') || '');
 let selectedDate = initialDate || localToday();
+let selectedPsalm = parsePsalm(parameters.get('psalm'));
 
-function updateAddress(date) {
+function updateAddress(date, psalm) {
   if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
   const address = new URL(location.href);
-  if (dateKey(date) === dateKey(localToday())) address.searchParams.delete('date');
-  else address.searchParams.set('date', dateKey(date));
+  address.searchParams.delete('date');
+  address.searchParams.delete('psalm');
+  if (psalm) address.searchParams.set('psalm', psalm);
+  else if (dateKey(date) !== dateKey(localToday())) address.searchParams.set('date', dateKey(date));
   history.replaceState(null, '', address);
 }
 
-function render(date, changeAddress = false) {
+function render(date, { psalm = null, changeAddress = false } = {}) {
   selectedDate = date;
+  selectedPsalm = psalm;
   picker.value = dateKey(date);
+  psalmPicker.value = psalm ? String(psalm) : '';
+  dateHeading.parentElement.hidden = Boolean(psalm);
   dateHeading.dateTime = dateKey(date);
   dateHeading.textContent = dateFormatter.format(date);
   previousButton.disabled = !adjacentReading(date, -1);
@@ -174,9 +191,9 @@ function render(date, changeAddress = false) {
   shareFeedback.hidden = true;
   passage.replaceChildren();
 
-  const reading = readingForDate(date);
+  const reading = psalm ? { reference: String(psalm) } : readingForDate(date);
   if (reading) {
-    readingMeta.textContent = `Week ${reading.week} of ${reading.weekCount} · King James Version`;
+    readingMeta.textContent = psalm ? 'King James Version' : `Week ${reading.week} of ${reading.weekCount} · King James Version`;
     title.textContent = readingTitle(reading.reference);
     const sections = readingSections(reading.reference);
     for (const section of sections) passage.append(passageSection(section, sections.length > 1));
@@ -184,31 +201,37 @@ function render(date, changeAddress = false) {
     readingMeta.textContent = '';
     title.textContent = 'No reading scheduled';
   }
-  if (changeAddress) updateAddress(date);
+  if (changeAddress) updateAddress(date, psalm);
 }
 
 previousButton.addEventListener('click', () => {
   const date = adjacentReading(selectedDate, -1);
-  if (date) render(date, true);
+  if (date) render(date, { changeAddress: true });
 });
 nextButton.addEventListener('click', () => {
   const date = adjacentReading(selectedDate, 1);
-  if (date) render(date, true);
+  if (date) render(date, { changeAddress: true });
 });
 picker.addEventListener('change', () => {
   const date = parseDate(picker.value);
-  if (date) render(date, true);
+  if (date) render(date, { changeAddress: true });
   else picker.value = dateKey(selectedDate);
 });
-todayButton.addEventListener('click', () => render(localToday(), true));
+todayButton.addEventListener('click', () => render(localToday(), { changeAddress: true }));
+psalmPicker.addEventListener('change', () => {
+  render(selectedDate, { psalm: parsePsalm(psalmPicker.value), changeAddress: true });
+});
 
 shareButton.addEventListener('click', async () => {
   const url = new URL(location.href);
   url.hash = '';
-  url.searchParams.set('date', dateKey(selectedDate));
+  url.searchParams.delete('date');
+  url.searchParams.delete('psalm');
+  if (selectedPsalm) url.searchParams.set('psalm', selectedPsalm);
+  else url.searchParams.set('date', dateKey(selectedDate));
   const shareData = {
     title: 'Kalamazoo Psalter',
-    text: `${title.textContent} — ${dateFormatter.format(selectedDate)}`,
+    text: selectedPsalm ? title.textContent : `${title.textContent} — ${dateFormatter.format(selectedDate)}`,
     url: url.href,
   };
   if (navigator.share) {
@@ -236,4 +259,4 @@ shareButton.addEventListener('click', async () => {
   }
 });
 
-render(selectedDate);
+render(selectedDate, { psalm: selectedPsalm });

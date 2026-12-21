@@ -25,10 +25,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=cpb1">
+  <link rel="stylesheet" href="assets/style.css?v=cpb2">
   <script src="assets/reading-plan.js" defer></script>
   <script src="assets/kjv-psalms.js?v=cpb1" defer></script>
-  <script src="assets/reading.js?v=cpb1" defer></script>
+  <script src="assets/reading.js?v=cpb2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#reading">Skip to the reading</a>
@@ -41,12 +41,18 @@
       <article class="reading" id="reading" aria-labelledby="reading-title">
         <div class="reading-header">
           <p class="reading-date"><time id="reading-date"></time></p>
-          <div class="date-controls" aria-label="Choose a reading date">
-            <button type="button" class="date-step" id="previous-reading" aria-label="Previous reading" title="Previous reading">←</button>
-            <label class="visually-hidden" for="date-picker">Reading date</label>
-            <input type="date" id="date-picker" min="0002-01-01" max="9999-12-31">
-            <button type="button" class="date-step" id="next-reading" aria-label="Next reading" title="Next reading">→</button>
-            <button type="button" class="text-button today-button" id="today-button">Today</button>
+          <div class="reading-controls">
+            <div class="date-controls" aria-label="Choose a reading date">
+              <button type="button" class="date-step" id="previous-reading" aria-label="Previous reading" title="Previous reading">←</button>
+              <label class="visually-hidden" for="date-picker">Reading date</label>
+              <input type="date" id="date-picker" min="0002-01-01" max="9999-12-31">
+              <button type="button" class="date-step" id="next-reading" aria-label="Next reading" title="Next reading">→</button>
+              <button type="button" class="text-button today-button" id="today-button">Today</button>
+            </div>
+            <label class="visually-hidden" for="psalm-picker">Choose a psalm</label>
+            <select id="psalm-picker">
+              <option value="">Choose a psalm…</option>
+            </select>
           </div>
         </div>
         <div class="reading-heading" aria-live="polite">
