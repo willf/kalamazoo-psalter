@@ -167,6 +167,24 @@ const parameters = new URLSearchParams(location.search);
 const initialDate = parseDate(parameters.get('date') || '');
 let selectedDate = initialDate || localToday();
 let selectedPsalm = parsePsalm(parameters.get('psalm'));
+let followingToday = false;
+let midnightTimer;
+
+function scheduleMidnight() {
+  clearTimeout(midnightTimer);
+  if (!followingToday) return;
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  midnightTimer = setTimeout(refreshToday, midnight - now + 50);
+}
+
+function refreshToday() {
+  if (!followingToday) return;
+  const today = localToday();
+  if (dateKey(today) !== dateKey(selectedDate)) render(today, { changeAddress: true });
+  else scheduleMidnight();
+}
 
 function updateAddress(date, psalm) {
   if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
@@ -181,6 +199,7 @@ function updateAddress(date, psalm) {
 function render(date, { psalm = null, changeAddress = false } = {}) {
   selectedDate = date;
   selectedPsalm = psalm;
+  followingToday = !psalm && dateKey(date) === dateKey(localToday());
   picker.value = dateKey(date);
   psalmPicker.value = psalm ? String(psalm) : '';
   dateHeading.parentElement.hidden = Boolean(psalm);
@@ -202,6 +221,7 @@ function render(date, { psalm = null, changeAddress = false } = {}) {
     title.textContent = 'No reading scheduled';
   }
   if (changeAddress) updateAddress(date, psalm);
+  scheduleMidnight();
 }
 
 previousButton.addEventListener('click', () => {
@@ -221,6 +241,13 @@ todayButton.addEventListener('click', () => render(localToday(), { changeAddress
 psalmPicker.addEventListener('change', () => {
   render(selectedDate, { psalm: parsePsalm(psalmPicker.value), changeAddress: true });
 });
+
+// Suspended tabs may miss their timer; catch up as soon as the reader returns.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshToday();
+});
+window.addEventListener('focus', refreshToday);
+window.addEventListener('pageshow', refreshToday);
 
 shareButton.addEventListener('click', async () => {
   const url = new URL(location.href);
