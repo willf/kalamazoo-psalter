@@ -50,10 +50,16 @@ button:disabled { cursor: default; opacity: .4; }
 .passage > p { margin: 0 0 1em; }
 .psalm + .psalm { margin-top: 2.1rem; }
 .psalm h3 { font-size: 1.55rem; font-weight: 400; margin: 0 0 .65rem 2.15rem; }
+.psalm-superscription { font-style: italic; font-size: .95em; margin: 0 0 .65rem 2.15rem; }
 .verses { margin: 0; padding: 0; list-style: none; }
-.verse { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: .4rem; align-items: baseline; margin: 0 0 .68em; }
+.verse { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: .4rem; align-items: baseline; margin: 0 0 .5em; }
 .verse-number { font-size: .76em; font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
 .verse-text { margin: 0; }
+.poetry-line { display: block; padding-left: 1em; text-indent: -1em; }
+.poetry-break { display: block; height: .65em; }
+.stanza-break { margin-top: 1.1em; }
+.stanza-heading { grid-column: 2; font-size: .82em; letter-spacing: .08em; margin: .35em 0; }
+.small-caps { font-variant-caps: small-caps; }
 
 .booklets { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
 .booklets h2 { font-size: 2rem; font-weight: 400; line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -.025em; }
@@ -88,7 +94,7 @@ button:disabled { cursor: default; opacity: .4; }
   .reading-heading { padding: 1.3rem 0 .9rem; margin-bottom: 1.1rem; }
   .passage { font-size: 1.16rem; }
   .verse { grid-template-columns: 1.4rem minmax(0, 1fr); }
-  .psalm h3 { margin-left: 1.8rem; }
+  .psalm h3, .psalm-superscription { margin-left: 1.8rem; }
   .booklets { margin-top: 2.5rem; }
   .download-table th, .download-table td { padding: .75rem .1rem; }
   .page-footer { margin-top: 2.2rem; }

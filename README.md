@@ -30,4 +30,4 @@ Open `index.html` directly to preview the site. The `.nojekyll` file tells GitHu
 
 The two reading sequences in `assets/reading-plan.js` correspond to `READINGS` and `READINGS_27_WEEKS` in `generate_psalter.py`. If the printed reading plan changes, update these arrays as well.
 
-King James Version (public domain). The 150 Psalms and their 2,461 numbered verses were obtained from [Arul John's Bible-kjv dataset](https://github.com/aruljohn/Bible-kjv/blob/master/Psalms.json), blob `d221e0bad586a656349457259c818aab9b6a1700`.
+King James Version, Cambridge Paragraph Bible (1873, public domain). The 150 Psalms and their 2,461 numbered verses, poetic lines, italics, small capitals, and headings were obtained from [eBible.org's USFM edition](https://www.ebible.org/details.php?id=engkjvcpb). Run `python3 import_kjv.py engkjvcpb_usfm.zip` to regenerate the Scripture data from that download.

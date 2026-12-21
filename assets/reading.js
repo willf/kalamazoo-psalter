@@ -77,35 +77,55 @@ function readingSections(reference) {
   const [start, end = start] = reference.split('-').map(Number);
   return Array.from({ length: end - start + 1 }, (_, index) => {
     const psalm = start + index;
-    return { psalm, start: 1, end: KJV_PSALMS[psalm - 1].length };
+    return { psalm, start: 1, end: KJV_PSALMS[psalm - 1].verses.length };
   });
 }
 
 function passageSection({ psalm, start, end }, showHeading) {
   const section = document.createElement('section');
   section.className = 'psalm';
+  const chapter = KJV_PSALMS[psalm - 1];
   if (showHeading) {
     const heading = document.createElement('h3');
     heading.textContent = `Psalm ${psalm}`;
     section.append(heading);
+  }
+  if (start === 1 && chapter.superscription) {
+    const superscription = document.createElement('p');
+    superscription.className = 'psalm-superscription';
+    superscription.innerHTML = chapter.superscription;
+    section.append(superscription);
   }
 
   const verses = document.createElement('ol');
   verses.className = 'verses';
   verses.start = start;
   verses.setAttribute('aria-label', `Psalm ${psalm}, verses ${start} through ${end}`);
-  const text = KJV_PSALMS[psalm - 1];
   for (let verse = start; verse <= end; verse++) {
+    const entry = chapter.verses[verse - 1];
     const item = document.createElement('li');
     item.className = 'verse';
     item.value = verse;
+    if (entry.breakBefore) item.classList.add('stanza-break');
+    if (entry.heading) {
+      const heading = document.createElement('span');
+      heading.className = 'stanza-heading';
+      heading.innerHTML = entry.heading;
+      item.append(heading);
+    }
     const number = document.createElement('span');
     number.className = 'verse-number';
     number.setAttribute('aria-hidden', 'true');
     number.textContent = verse;
     const words = document.createElement('p');
     words.className = 'verse-text';
-    words.textContent = text[verse - 1];
+    for (const text of entry.lines) {
+      const line = document.createElement('span');
+      line.className = text ? 'poetry-line' : 'poetry-break';
+      // The importer escapes Scripture text and supplies only formatting markup.
+      line.innerHTML = text;
+      words.append(line);
+    }
     item.append(number, words);
     verses.append(item);
   }
