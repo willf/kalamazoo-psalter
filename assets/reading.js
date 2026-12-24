@@ -196,10 +196,10 @@ function updateAddress(date, psalm) {
   history.replaceState(null, '', address);
 }
 
-function render(date, { psalm = null, changeAddress = false } = {}) {
+function render(date, { psalm = null, changeAddress = false, fixedDate = false } = {}) {
   selectedDate = date;
   selectedPsalm = psalm;
-  followingToday = !psalm && dateKey(date) === dateKey(localToday());
+  followingToday = !fixedDate && !psalm && dateKey(date) === dateKey(localToday());
   picker.value = dateKey(date);
   psalmPicker.value = psalm ? String(psalm) : '';
   dateHeading.parentElement.hidden = Boolean(psalm);
@@ -286,4 +286,5 @@ shareButton.addEventListener('click', async () => {
   }
 });
 
-render(selectedDate, { psalm: selectedPsalm });
+// A shared date stays fixed even when opened on that day.
+render(selectedDate, { psalm: selectedPsalm, fixedDate: initialDate !== null });
